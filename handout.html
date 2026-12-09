@@ -55,15 +55,16 @@
   .lechead .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .8px; color: var(--muted); margin: 0; }
   .lechead-row { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-top: 10px; }
   .lechead .lectitle { font-family: "DingTalk JinBuTi", -apple-system, "PingFang SC", sans-serif; font-weight: 400; font-size: clamp(22px, 3.4vw, 34px); line-height: 1.2; margin: 0; }
+  .replay-group { display: none; flex: none; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .replay-group.show { display: flex; }
   .replay-btn {
-    display: none; flex: none;
+    display: inline-flex; align-items: center; flex: none;
     font-family: var(--mono); font-size: 14px; font-weight: 800; letter-spacing: .3px;
     color: var(--ink); background: var(--accent); text-decoration: none;
     padding: 11px 20px; border-radius: 999px;
     box-shadow: 0 6px 16px rgba(0,0,0,.08);
     transition: background .2s ease, transform .2s ease;
   }
-  .replay-btn.show { display: inline-flex; align-items: center; }
   .replay-btn:hover { background: #fff; }
 
   /* Slides */
@@ -124,7 +125,7 @@
   <div class="eyebrow">2026 · 未来人机交互HCI专题精讲</div>
   <div class="lechead-row">
     <h2 class="lectitle" id="lecTitle">讲义</h2>
-    <a class="replay-btn" id="replayBtn" target="_blank" rel="noopener">查看回放></a>
+    <div class="replay-group" id="replayGroup"></div>
   </div>
 </div>
 
@@ -325,6 +326,24 @@
         { text: "Berridge, C., Zhou, Y., Lazar, A., Porwal, A., Mattek, N., Gothard, S., & Kaye, J. (2022). Control Matters in Elder Care Technology: Evidence and Direction for Designing It In. DIS 2022. DOI: 10.1145/3532106.3533471。阅读目的：将控制权从抽象原则落实为监测设计变量。作者版：https://thatlab.umd.edu/papers/2022_controlMatters.pdf ｜ 论文记录：", url: "https://doi.org/10.1145/3532106.3533471" },
         { text: "Ambe, A. H., Brereton, M., Soro, A., Chai, M. Z., Buys, L., & Roe, P. (2019). Older People Inventing their Personal Internet of Things with the IoT Un-Kit Experience. CHI 2019. DOI: 10.1145/3290605.3300552。阅读目的：观察开放材料如何支持熟悉生活情境中的想象与表达。ACM SIGCHI 项目报告视频：https://www.youtube.com/watch?v=U3nOwgiEb3w ｜ 论文记录：", url: "https://doi.org/10.1145/3290605.3300552" }
       ]
+    },
+    "14": {
+      title: "第十四讲 · AIGC与生成式艺术",
+      dir: "handouts/lecture-14/",
+      assignment: "1077.png",
+      replays: [
+        { label: "回放上段>", url: "https://meeting.tencent.com/crm/2MEZjBr4a4" },
+        { label: "回放下段>", url: "https://meeting.tencent.com/crm/2rqPbznJ7d" }
+      ],
+      readings: [
+        { text: "Liu, V., & Chilton, L. B. (2022). Design Guidelines for Prompt Engineering Text-to-Image Generative Models. CHI 2022. DOI: 10.1145/3491102.3501825。阅读目的：看提示词如何把“想生成什么”写成可执行条件，对应从灵光乍现到意图设计。重点看指南如何约束主体、风格、构图与迭代，而不是收集提示词模板。", url: "https://doi.org/10.1145/3491102.3501825" },
+        { text: "Marquardt, N., et al. (2025). ImaginationVellum: Generative-AI Ideation Canvas with Spatial Prompts, Generative Strokes, and Ideation History. UIST 2025. DOI: 10.1145/3746059.3747631。阅读目的：观察空间提示、生成笔触和创意历史如何把构思过程摊开，使多个方向可见、可比、可回溯。", url: "https://doi.org/10.1145/3746059.3747631" },
+        { text: "Lee, M., Liang, P., & Yang, Q. (2022). CoAuthor: Designing a Human-AI Collaborative Writing Dataset for Exploring Language Model Capabilities. CHI 2022. DOI: 10.1145/3491102.3502030。阅读目的：区分最终文本与写作过程，看人与模型如何交替接管句子。交互回放：https://coauthor.stanford.edu/ ｜ 论文记录：", url: "https://doi.org/10.1145/3491102.3502030" },
+        { text: "Epstein, Z., et al. (2020). Who Gets Credit for AI-Generated Art? iScience。阅读目的：当创作者、系统与训练材料共同参与时，功劳和署名如何分配。用来讨论从个体创造到生态协作，不把“谁按下生成”直接当成唯一作者。PMC 开放全文：", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7492988/" },
+        { text: "Ha, D., & Eck, D. (2018). A Neural Representation of Sketch Drawings. ICLR 2018。阅读目的：理解模型如何学习笔画序列，看到执行可以被模型接过去，评价仍留在人这一侧。动图：https://magenta.tensorflow.org/sketch_rnn ｜ 论文：", url: "https://research.google/pubs/a-neural-representation-of-sketch-drawings/" },
+        { text: "Doshi, A. R., & Hauser, O. P. (2024). Generative AI Enhances Individual Creativity but Reduces the Collective Diversity of Novel Content. Science Advances. DOI: 10.1126/sciadv.adn5290。阅读目的：个人输出可以更完整，群体结果却可能更相似。把“一件作品更有创意”和“一批作品是否拉开距离”分开看。", url: "https://doi.org/10.1126/sciadv.adn5290" },
+        { text: "Tankelevitch, L., et al. (2024). The Metacognitive Demands and Opportunities of Generative AI. CHI 2024. DOI: 10.1145/3613904.3642902。阅读目的：生成把执行加快之后，人更需要监控目标、判断结果并承担责任。对应从技法掌握到元技能运用。", url: "https://doi.org/10.1145/3613904.3642902" }
+      ]
     }
   };
 
@@ -334,7 +353,7 @@
 
   const viewer = document.getElementById('viewer');
   const titleEl = document.getElementById('lecTitle');
-  const replayBtn = document.getElementById('replayBtn');
+  const replayGroup = document.getElementById('replayGroup');
 
   if (sessionStorage.getItem('lec_access') !== ACCESS_KEY) {
     location.replace('index.html');
@@ -344,10 +363,19 @@
   } else {
     titleEl.textContent = meta.title;
     document.title = meta.title + " · 680专题精讲班";
-    if (meta.replay) {
-      replayBtn.href = meta.replay;
-      replayBtn.classList.add('show');
-    }
+    const replays = Array.isArray(meta.replays) && meta.replays.length
+      ? meta.replays
+      : (meta.replay ? [{ label: "查看回放>", url: meta.replay }] : []);
+    replays.forEach(r => {
+      const a = document.createElement('a');
+      a.className = 'replay-btn';
+      a.href = r.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = r.label || '查看回放>';
+      replayGroup.appendChild(a);
+    });
+    if (replays.length) replayGroup.classList.add('show');
     loadAndRender(meta);
   }
 
