@@ -360,6 +360,11 @@
         { text: "Zhao et al. CHI 2026. Whose Knowledge Counts? Co-Designing Community-Centered AI Auditing Tools with Educators in Hawaiʻi。阅读目的：理解参与式设计如何介入AI文化偏见治理，重点关注知识溯源、多元观点呈现与社区纠错机制。", url: "https://arxiv.org/pdf/2603.16646" },
         { text: "Yuan et al. DRS 2026. Toward a Culturally Situated Perspective: Rethinking the Role of AI in Intangible Cultural Heritage Pattern Creation。阅读目的：通过花瑶挑花案例理解地方知识、具身实践与生成式AI之间的关系，适合非遗数字化、人机共创与文化传承类论文引用。", url: "https://ualresearchonline.arts.ac.uk/id/eprint/26278/1/DRS_2791.pdf" }
       ]
+    },
+    "17": {
+      title: "第十七讲 · 作业讲解与考前提示",
+      dir: "handouts/lecture-17/",
+      pdf: "考前提示与重点预测.pdf"
     }
   };
 
@@ -391,7 +396,16 @@
       a.textContent = r.label || '查看回放>';
       replayGroup.appendChild(a);
     });
-    if (replays.length) replayGroup.classList.add('show');
+    if (meta.pdf) {
+      const a = document.createElement('a');
+      a.className = 'replay-btn';
+      a.href = meta.dir + encodeURIComponent(meta.pdf);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = '下载 PDF>';
+      replayGroup.appendChild(a);
+    }
+    if (replays.length || meta.pdf) replayGroup.classList.add('show');
     loadAndRender(meta);
   }
 
